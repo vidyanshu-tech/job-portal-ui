@@ -1,6 +1,24 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
+const TERMS_TOOLTIP_ID = "terms-of-service-tooltip";
+
 const Footer = () => {
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const termsRef = useRef(null);
+
+  // Close the tooltip when tapping/clicking outside it (touch devices never fire blur)
+  useEffect(() => {
+    if (!isTermsOpen) return;
+    const handlePointerDown = (event) => {
+      if (termsRef.current && !termsRef.current.contains(event.target)) {
+        setIsTermsOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [isTermsOpen]);
+
   return (
     <footer className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white overflow-hidden">
       {/* Background Elements */}
@@ -145,10 +163,42 @@ const Footer = () => {
                 <span className="relative z-10">Privacy Policy</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
               </a>
-              <a className="group relative hover:text-white transition-colors duration-300">
-                <span className="relative z-10">Terms of Service</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
-              </a>
+              <span ref={termsRef} className="group relative">
+                <button
+                  type="button"
+                  aria-describedby={TERMS_TOOLTIP_ID}
+                  aria-expanded={isTermsOpen}
+                  onClick={() => setIsTermsOpen(true)}
+                  onFocus={() => setIsTermsOpen(true)}
+                  onBlur={() => setIsTermsOpen(false)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") setIsTermsOpen(false);
+                  }}
+                  className={`relative cursor-help hover:text-white focus:outline-none transition-colors duration-300 ${
+                    isTermsOpen ? "text-white" : ""
+                  }`}
+                >
+                  <span className="relative z-10">Terms of Service</span>
+                  <span
+                    className={`absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg group-hover:opacity-100 transition-opacity duration-300 -inset-2 ${
+                      isTermsOpen ? "opacity-100" : "opacity-0"
+                    }`}
+                  ></span>
+                </button>
+                <span
+                  id={TERMS_TOOLTIP_ID}
+                  role="tooltip"
+                  className={`pointer-events-none absolute bottom-full left-0 z-20 mb-3 block w-56 max-w-[calc(100vw-2rem)] rounded-lg border border-gray-700 bg-gray-800 p-3 text-left text-xs leading-relaxed text-gray-300 shadow-xl transition-all duration-300 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 sm:left-1/2 sm:w-64 sm:-translate-x-1/2 ${
+                    isTermsOpen
+                      ? "visible opacity-100 translate-y-0"
+                      : "invisible opacity-0 translate-y-1"
+                  }`}
+                >
+                  <span className="mb-1 block font-semibold text-white">Terms of Service</span>
+                  By using JobPortal, you agree to provide accurate information, use the platform only for lawful job search and hiring purposes, and respect other users. Postings or accounts that violate these terms may be removed.
+                  <span className="absolute left-6 top-full border-8 border-transparent border-t-gray-800 sm:left-1/2 sm:-translate-x-1/2"></span>
+                </span>
+              </span>
               <a className="group relative hover:text-white transition-colors duration-300">
                 <span className="relative z-10">Cookie Policy</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
