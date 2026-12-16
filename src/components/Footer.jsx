@@ -141,9 +141,26 @@ const Footer = () => {
 
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-gray-400 mb-6 md:mb-0">
-              <a className="group relative hover:text-white transition-colors duration-300">
+              <a
+                tabIndex={0}
+                aria-describedby="privacy-policy-tooltip"
+                className="group relative cursor-help hover:text-white focus:text-white focus:outline-none transition-colors duration-300"
+              >
                 <span className="relative z-10">Privacy Policy</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -inset-2"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-primary-600/20 to-purple-600/20 rounded-lg opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity duration-300 -inset-2"></div>
+                <div
+                  id="privacy-policy-tooltip"
+                  role="tooltip"
+                  className="pointer-events-none absolute bottom-full left-0 z-20 mb-3 w-64 rounded-lg border border-gray-700 bg-gray-800 p-3 text-left text-xs leading-relaxed text-gray-200 shadow-xl opacity-0 invisible translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus:opacity-100 group-focus:visible group-focus:translate-y-0"
+                >
+                  <span className="mb-1 block font-semibold text-white">
+                    Your privacy matters
+                  </span>
+                  We collect only the information needed to connect you with
+                  employers, never sell your personal data, and you can request
+                  deletion of your account at any time.
+                  <span className="absolute left-6 top-full h-2 w-2 -translate-y-1 rotate-45 border-b border-r border-gray-700 bg-gray-800"></span>
+                </div>
               </a>
               <a className="group relative hover:text-white transition-colors duration-300">
                 <span className="relative z-10">Terms of Service</span>
